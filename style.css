@@ -49,6 +49,7 @@
 
 
     animation: heartPulse 2s ease-in-out infinite;
+    text-align: center;
 }
 
 
@@ -79,7 +80,7 @@ header>img {
 }
 
 .home {
-    width: clamp(45ch, 50vw, 100ch);
+    width: clamp(30ch, 50vw, 100ch);
     text-align: center;
     display: flex;
     flex-direction: column;
