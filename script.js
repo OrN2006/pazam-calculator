@@ -22,7 +22,9 @@ submitButton.addEventListener("click", () => {
     const draftDate = document.querySelector('input[type="date"]').value;
     if (draftDate !== "") {
         let pazamDays = calcPazam(new Date(draftDate));
-        let pazamPrecentage = selectedGenderRadio === "man" ? handleMan(pazamDays) : handleWoman(pazamDays);
+        let pazamPrecentage = selectedGenderRadio === "man" ? handleMan(pazamDays):
+        selectedGenderRadio === "man-job" ? handleManJob(pazamDays)
+        : handleWoman(pazamDays);
         pazamPrecentage = pazamPrecentage > 100 ? 100 : pazamPrecentage;
         addMataiText.style.backgroundImage = `linear-gradient(to left, white ${pazamPrecentage}%, transparent ${pazamPrecentage}%)`;
     }
@@ -31,6 +33,12 @@ submitButton.addEventListener("click", () => {
 
 function handleMan(pazamdays) {
     const fullService = 2 * 360 + 8 * 30;
+    return Math.floor(pazamdays / fullService * 100);
+
+}
+
+function handleManJob(pazamdays) {
+    const fullService = 2 * 360 + 6 * 30;
     return Math.floor(pazamdays / fullService * 100);
 
 }
