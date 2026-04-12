@@ -24,6 +24,42 @@
     }
 }
 
+/* התמודדות עם שטויות של אפל וsafari */
+
+input {
+    -webkit-appearance: none;
+    /* מבטל את העיצוב המובנה של אפל */
+    appearance: none;
+}
+
+/* טיפול בכפתורי הרדיו */
+input[type="radio"] {
+    /* מבטל הגדרות קודמות ששיבשו את התצוגה */
+    appearance: auto;
+    -webkit-appearance: radio;
+
+    /* קביעת גודל אחיד */
+    width: 20px;
+    height: 20px;
+
+    /* מוודא שהם לא יימתחו או יתכווצו */
+    flex-shrink: 0;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+/* טיפול בשדה התאריך */
+input[type="date"] {
+    width: 100%;
+    /* או רוחב ספציפי כמו 250px */
+    max-width: 300px;
+    padding: 8px;
+    font-size: 16px;
+    /* חשוב מאוד לאייפון! מונע קפיצות וזום */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -190,8 +226,7 @@ footer {
         /* טקסט קריא יותר במובייל */
     }
 
-    label,
-    input {
+    label {
         font-size: 1.2rem;
         /* טקסט קריא יותר במובייל */
     }
@@ -206,7 +241,24 @@ footer {
         /* כפתורים פחות רחבים במובייל */
     }
 
-    input[type="date"]{
-        padding: 0.5rem 1rem;
+
+    /* התמודדות עם שטויות של אייפון וsafari */
+    input[type="radio"] {
+        width: 15px;
+        height: 15px;
+    }
+
+    input[type="date"] {
+        width: 90%;
+        /* תופס כמעט את כל רוחב המסך במובייל */
+        max-width: 300px;
+        /* מונע ממנו להיראות מוזר אם המובייל במצב מאוזן */
+        font-size: 16px;
+        /* מונע את הזום המעצבן של iOS */
+        padding: 0.8rem;
+        /* קצת יותר אוויר ללחיצה נוחה */
+        margin: 0 auto;
+        /* מרכז אותו */
+        display: block;
     }
 }
