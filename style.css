@@ -50,6 +50,8 @@
 
     animation: heartPulse 2s ease-in-out infinite;
     text-align: center;
+    line-height: 0.8;
+    margin-bottom: 1rem;
 }
 
 
@@ -65,8 +67,10 @@ body {
     margin: 0;
     display: flex;
     flex-direction: column;
-    min-height: 100vh; /* מאפשר לדף לגדול אם יש הרבה טקסט */
-    overflow-x: hidden; /* מונע גלילה מעצבנת לצדדים */
+    min-height: 100vh;
+    /* מאפשר לדף לגדול אם יש הרבה טקסט */
+    overflow-x: hidden;
+    /* מונע גלילה מעצבנת לצדדים */
 }
 
 
@@ -83,13 +87,16 @@ header>img {
 }
 
 .home {
-    width: 90%; /* תופס 90% מהמסך במובייל */
-    max-width: 800px; /* מונע ממנו להימרח יותר מדי במסך מחשב */
+    width: 90%;
+    /* תופס 90% מהמסך במובייל */
+    max-width: 800px;
+    /* מונע ממנו להימרח יותר מדי במסך מחשב */
     text-align: center;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 20px 0; /* קצת אוויר למעלה ולמטה */
+    padding: 20px 0;
+    /* קצת אוויר למעלה ולמטה */
 }
 
 main {
@@ -174,19 +181,32 @@ footer {
 
 @media (max-width: 600px) {
     .page-title {
-        font-size: 1.8rem; /* כותרת קטנה יותר במובייל */
-    }
-    
-    div span {
-        font-size: 1.2rem; /* טקסט קריא יותר במובייל */
+        font-size: 1.8rem;
+        /* כותרת קטנה יותר במובייל */
     }
 
-    header > img {
-        width: 80%; /* הלוגו יתאים את עצמו */
+    div span {
+        font-size: 1.2rem;
+        /* טקסט קריא יותר במובייל */
+    }
+
+    label,
+    input {
+        font-size: 1.2rem;
+        /* טקסט קריא יותר במובייל */
+    }
+
+    header>img {
+        width: 80%;
+        /* הלוגו יתאים את עצמו */
     }
 
     button {
-        padding: 1rem 2rem; /* כפתורים פחות רחבים במובייל */
-        width: 100%; /* כפתורים אחד מתחת לשני ללחיצה קלה */
+        padding: 1rem 2rem;
+        /* כפתורים פחות רחבים במובייל */
+    }
+
+    input[type="date"]{
+        padding: 0.5rem 1rem;
     }
 }
